@@ -14,12 +14,12 @@ Per collegare il progetto esistente [petitweek](https://petitweek.netlify.app/) 
 
 Il collegamento a GitHub si configura separatamente. Per un deploy manuale usa soltanto `petitweek/public/`. Dopo il deploy verifica le tre pagine pubbliche, il CSS e i collegamenti alle sezioni inglesi.
 
-## ShoesTracker per iPhone
+## Shoe Tracker per iPhone
 
 Il sito contiene le pagine di [assistenza](shoestracker/public/index.html) e [privacy](shoestracker/public/privacy/index.html) in italiano e inglese. La pagina di assistenza collega la licenza standard dell’App Store.
 
 Per l’anteprima esegui `python3 -m http.server 8000 --bind 127.0.0.1 --directory shoestracker/public` dalla radice del repository. Apri [assistenza](http://127.0.0.1:8000/#titolo-it) e [privacy](http://127.0.0.1:8000/privacy/#titolo-it). L’ancora `#titolo-en` porta alla sezione inglese di entrambe le pagine.
 
-Crea un progetto Netlify dedicato a ShoesTracker. Per un deploy manuale carica `shoestracker/public/`. Se colleghi GitHub, scegli `majindageta/app-support` e il branch di produzione `main`, imposta **Base directory** a `shoestracker` e lascia vuoti il comando di build e la Package directory. Il [file di configurazione](shoestracker/netlify.toml) imposta la directory pubblicata su `public`, quindi viene servita `shoestracker/public/`. [Configurazione dei monorepo su Netlify](https://docs.netlify.com/build/configure-builds/monorepos/)
+Crea un progetto Netlify dedicato a Shoe Tracker. Per un deploy manuale carica `shoestracker/public/`. Se colleghi GitHub, scegli `majindageta/app-support` e il branch di produzione `main`, imposta **Base directory** a `shoestracker` e lascia vuoti il comando di build e la Package directory. Il [file di configurazione](shoestracker/netlify.toml) imposta la directory pubblicata su `public`, quindi viene servita `shoestracker/public/`. [Configurazione dei monorepo su Netlify](https://docs.netlify.com/build/configure-builds/monorepos/)
 
 Dopo il deploy, verifica le pagine e il CSS sul dominio assegnato da Netlify. In App Store Connect usa `/#titolo-it` per **Support URL** e `/privacy/#titolo-it` per **Privacy Policy URL**, preceduti dal dominio HTTPS del sito. Per la versione inglese usa `#titolo-en`. [Campi App Store Connect](https://developer.apple.com/app-store/review/)
