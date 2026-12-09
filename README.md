@@ -14,9 +14,11 @@ Per collegare il progetto esistente [petitweek](https://petitweek.netlify.app/) 
 
 Il collegamento a GitHub si configura separatamente. Per un deploy manuale usa soltanto `petitweek/public/`. Dopo il deploy verifica le tre pagine pubbliche, il CSS e i collegamenti alle sezioni inglesi.
 
-## Shoe Tracker per iPhone
+## Shoe Tracker per iPhone e Android
 
-Il sito contiene le pagine di [assistenza](shoestracker/public/index.html) e [privacy](shoestracker/public/privacy/index.html) in italiano e inglese. La pagina di assistenza collega la licenza standard dell’App Store.
+Per Android, la [pagina privacy e assistenza](shoestracker/public/android/privacy/index.html) usa `/android/privacy/#titolo-it` e `/android/privacy/#titolo-en` per la privacy, `/android/privacy/#support-it` e `/android/privacy/#support-en` per l’assistenza. Dopo il deploy verifica il dominio HTTPS e usa gli URL pubblici in Google Play Console e nell’app.
+
+Per iPhone il sito contiene le pagine di [assistenza](shoestracker/public/index.html) e [privacy](shoestracker/public/privacy/index.html) in italiano e inglese. La pagina di assistenza collega la licenza standard dell’App Store.
 
 Per l’anteprima esegui `python3 -m http.server 8000 --bind 127.0.0.1 --directory shoestracker/public` dalla radice del repository. Apri [assistenza](http://127.0.0.1:8000/#titolo-it) e [privacy](http://127.0.0.1:8000/privacy/#titolo-it). L’ancora `#titolo-en` porta alla sezione inglese di entrambe le pagine.
 
