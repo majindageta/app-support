@@ -16,12 +16,15 @@ Il collegamento a GitHub si configura separatamente. Per un deploy manuale usa s
 
 ## Shoe Tracker per iPhone e Android
 
-Per Android, la [pagina privacy e assistenza](shoestracker/public/android/privacy/index.html) usa `/android/privacy/#titolo-it` e `/android/privacy/#titolo-en` per la privacy, `/android/privacy/#support-it` e `/android/privacy/#support-en` per l’assistenza. Dopo il deploy verifica il dominio HTTPS e usa gli URL pubblici in Google Play Console e nell’app.
+La [pagina iniziale](shoestracker/public/index.html) permette di scegliere piattaforma e pagina. Ogni pagina offre italiano e inglese. Aggiungi `#titolo-it` o `#titolo-en` al percorso per aprire direttamente la lingua desiderata.
 
-Per iPhone il sito contiene le pagine di [assistenza](shoestracker/public/index.html) e [privacy](shoestracker/public/privacy/index.html) in italiano e inglese. La pagina di assistenza collega la licenza standard dell’App Store.
+| Piattaforma | Assistenza | Privacy |
+| --- | --- | --- |
+| iOS | [`/ios/`](shoestracker/public/ios/index.html) | [`/ios/privacy/`](shoestracker/public/ios/privacy/index.html) |
+| Android | [`/android/`](shoestracker/public/android/index.html) | [`/android/privacy/`](shoestracker/public/android/privacy/index.html) |
 
-Per l’anteprima esegui `python3 -m http.server 8000 --bind 127.0.0.1 --directory shoestracker/public` dalla radice del repository. Apri [assistenza](http://127.0.0.1:8000/#titolo-it) e [privacy](http://127.0.0.1:8000/privacy/#titolo-it). L’ancora `#titolo-en` porta alla sezione inglese di entrambe le pagine.
+Per l’anteprima esegui `python3 -m http.server 8000 --bind 127.0.0.1 --directory shoestracker/public` dalla radice del repository e apri [Shoe Tracker](http://127.0.0.1:8000/).
 
 Crea un progetto Netlify dedicato a Shoe Tracker. Per un deploy manuale carica `shoestracker/public/`. Se colleghi GitHub, scegli `majindageta/app-support` e il branch di produzione `main`, imposta **Base directory** a `shoestracker` e lascia vuoti il comando di build e la Package directory. Il [file di configurazione](shoestracker/netlify.toml) imposta la directory pubblicata su `public`, quindi viene servita `shoestracker/public/`. [Configurazione dei monorepo su Netlify](https://docs.netlify.com/build/configure-builds/monorepos/)
 
-Dopo il deploy, verifica le pagine e il CSS sul dominio assegnato da Netlify. In App Store Connect usa `/#titolo-it` per **Support URL** e `/privacy/#titolo-it` per **Privacy Policy URL**, preceduti dal dominio HTTPS del sito. Per la versione inglese usa `#titolo-en`. [Campi App Store Connect](https://developer.apple.com/app-store/review/)
+Dopo il deploy verifica le cinque pagine, il CSS e le ancore in entrambe le lingue. Usa il dominio HTTPS del sito e i percorsi della tabella per gli URL di assistenza e privacy in App Store Connect, Google Play Console e nelle app. Le pagine iOS collegano la licenza standard Apple. Il sito non usa redirect dai vecchi percorsi.
